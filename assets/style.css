@@ -63,14 +63,15 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .shop > h2 { color: var(--maroon); }
 .row { display: flex; gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
 .wide { flex: 1.5 1 0; min-width: 0; }
-.square, .prices { flex: 1 1 0; min-width: 0; }
+.square, .half { flex: 1 1 0; min-width: 0; }
 .row img { width: 100%; border-radius: 1rem; }
 figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; font-size: 1.25rem; font-weight: 700; }
-.prices { align-self: center; }
-.prices h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--maroon); }
-.prices dl { margin: 1.25rem 0 2rem; }
-.prices dl div { display: flex; justify-content: space-between; padding: .5rem 0; font-size: clamp(1.25rem, 1.9vw, 1.625rem); }
-.prices dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+figure .button { margin-top: 1rem; }
+.details { max-width: 44rem; margin-top: clamp(3rem, 5vw, 4.5rem); }
+.details h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--maroon); }
+.details ul { margin: 1rem 0 0; padding-left: 1.2em; font-size: 1.25rem; }
+.details li { margin-top: .5rem; }
+.details li::marker { color: var(--maroon); }
 
 /* Story */
 .story { display: grid; grid-template-columns: 5fr 6fr; align-items: center; background: var(--cream); }
@@ -93,7 +94,9 @@ figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-to
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 3rem; padding: var(--space) var(--gutter); background: var(--black); color: var(--pink); }
 footer h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 footer .crest { width: min(100%, 20rem); }
-.soon { margin-top: .75rem; font-size: 1.25rem; }
+.order { margin-top: 1.25rem; }
+.contact { margin-top: 1.5rem; }
+.contact a, .details a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }
 
 @media (max-width: 820px) {
   .hero, .story { grid-template-columns: minmax(0, 1fr); }
@@ -105,8 +108,7 @@ footer .crest { width: min(100%, 20rem); }
   .blob-top { width: 34vw; height: 32%; }
   .blob-bottom { width: 34vw; height: 20%; }
   .row { flex-direction: column; }
-  .prices { align-self: stretch; }
-  .square, .prices, .wide { flex: none; }
+  .square, .half, .wide { flex: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
