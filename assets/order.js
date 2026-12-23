@@ -5,6 +5,7 @@
   const total = document.getElementById('order-total');
   const template = items.firstElementChild.cloneNode(true);
   const SHIPPING = 999; // cents
+  const FREE_OVER = 20000; // items must total more than this, in cents
   const money = cents => '$' + (cents / 100).toFixed(2);
   const rows = () => [...items.children];
   const itemSelect = row => row.querySelector('[data-part="Item"]');
@@ -19,8 +20,9 @@
       const qty = Math.max(0, parseInt(row.querySelector('[data-part="Quantity"]').value, 10) || 0);
       sum += price * 100 * qty;
     });
-    const text = sum ? money(sum + SHIPPING) : '';
-    total.textContent = text ? `Total: ${text}, including $9.99 shipping` : 'Choose an item to see your total.';
+    const shipping = sum > FREE_OVER ? 0 : SHIPPING;
+    const text = sum ? `${money(sum + shipping)}, ${shipping ? `including ${money(shipping)} shipping` : 'with free US shipping'}` : '';
+    total.textContent = text ? `Total: ${text}` : 'Choose an item to see your total.';
     form.elements['Total with shipping'].value = text;
   }
 
