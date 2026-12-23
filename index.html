@@ -57,12 +57,12 @@
       <figure class="half">
         <img src="assets/img/hoodie.webp" srcset="assets/img/hoodie-720.webp 720w, assets/img/hoodie.webp 1536w" sizes="(max-width: 820px) 100vw, 50vw" width="1536" height="1024" loading="lazy" alt="Black hoodie, front and back. Pink human ; athlete logo on the chest with human first, athlete second beneath it, and h;a on the cuff.">
         <figcaption><span>Logo hoodie</span><span>$45</span></figcaption>
-        <a class="button dark" href="https://buy.stripe.com/6oU7sM94c2GL8hJ2zZ4sE00" aria-label="Buy the Logo hoodie, $45">Buy now</a>
+        <a class="button dark" href="#order" data-item="Logo hoodie" aria-label="Order the Logo hoodie, $45">Order this</a>
       </figure>
       <figure class="half">
         <img src="assets/img/crewneck.webp" srcset="assets/img/crewneck-720.webp 720w, assets/img/crewneck.webp 1536w" sizes="(max-width: 820px) 100vw, 50vw" width="1536" height="1024" loading="lazy" alt="Black crewneck sweatshirt, front and back. Pink human ; athlete logo on the chest with human first, athlete second beneath it, and h;a on the cuff.">
         <figcaption><span>Logo crewneck</span><span>$40</span></figcaption>
-        <a class="button dark" href="https://buy.stripe.com/28E8wQ4NWdlp55xcaz4sE01" aria-label="Buy the Logo crewneck, $40">Buy now</a>
+        <a class="button dark" href="#order" data-item="Logo crewneck" aria-label="Order the Logo crewneck, $40">Order this</a>
       </figure>
     </div>
 
@@ -70,26 +70,81 @@
       <figure class="wide">
         <img src="assets/img/shirt-mental-health.webp" srcset="assets/img/shirt-mental-health-720.webp 720w, assets/img/shirt-mental-health.webp 1536w" sizes="(max-width: 820px) 100vw, 60vw" width="1536" height="1024" loading="lazy" alt="Black T-shirt, front and back. Pink human ; athlete logo on the chest, and mental health matters repeated ten times down the back.">
         <figcaption><span>Mental Health Matters shirt</span><span>$28</span></figcaption>
-        <a class="button dark" href="https://buy.stripe.com/28EcN66W4chl1Tlb6v4sE02" aria-label="Buy the Mental Health Matters shirt, $28">Buy now</a>
+        <a class="button dark" href="#order" data-item="Mental Health Matters shirt" aria-label="Order the Mental Health Matters shirt, $28">Order this</a>
       </figure>
       <figure class="square">
         <img src="assets/img/shirt-crest.webp" srcset="assets/img/shirt-crest-720.webp 720w, assets/img/shirt-crest.webp 1254w" sizes="(max-width: 820px) 100vw, 40vw" width="1254" height="1254" loading="lazy" alt="Black T-shirt, front and back. Small pink h;a crest on the chest, and the human ; athlete logo with human first, athlete second, mental health matters on the back.">
         <figcaption><span>h;a crest shirt</span><span>$28</span></figcaption>
-        <a class="button dark" href="https://buy.stripe.com/4gMcN60xGgxB41tcaz4sE03" aria-label="Buy the h;a crest shirt, $28">Buy now</a>
+        <a class="button dark" href="#order" data-item="h;a crest shirt" aria-label="Order the h;a crest shirt, $28">Order this</a>
       </figure>
     </div>
 
     <div class="details">
       <h3>Before you order</h3>
       <ul>
-        <li>Sizes run from Youth S to adult 3XL. You pick yours at checkout.</li>
-        <li>Each piece is made after you order and ships in 2 to 3 weeks.</li>
+        <li>Sizes run from Youth S to adult 3XL. You pick yours on the order form.</li>
+        <li>Each piece is made to order and ships in 2 to 3 weeks.</li>
         <li>Shipping is $9.99 per order, within the US.</li>
-        <li>Each item checks out as its own order.</li>
+        <li>You don’t pay on this site. We’ll email you to confirm your order and arrange payment.</li>
         <li>Made to order, so all sales are final unless your item arrives damaged or wrong. Email us within 14 days and we'll fix it.</li>
         <li>Questions about an order? Email <a href="mailto:snydermak04@yahoo.com">snydermak04@yahoo.com</a>.</li>
       </ul>
     </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <h2 class="shout" id="order-title">Order</h2>
+    <p>Tell us what you’d like and where to send it. No payment is taken here. We’ll email you to confirm and arrange payment.</p>
+
+    <form id="order-form" action="https://formspree.io/f/mwlbwonl" method="POST">
+      <input type="hidden" name="_subject" value="New human;athlete order">
+      <input type="hidden" name="Total with shipping" value="">
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div id="order-items">
+        <fieldset class="item">
+          <legend>Item 1</legend>
+          <label class="grow">Item
+            <select name="Item 1" data-part="Item" required>
+              <option value="">Choose an item</option>
+              <option value="Logo hoodie" data-price="45">Logo hoodie, $45</option>
+              <option value="Logo crewneck" data-price="40">Logo crewneck, $40</option>
+              <option value="Mental Health Matters shirt" data-price="28">Mental Health Matters shirt, $28</option>
+              <option value="h;a crest shirt" data-price="28">h;a crest shirt, $28</option>
+            </select>
+          </label>
+          <label>Size
+            <select name="Size 1" data-part="Size" required>
+              <option value="">Choose a size</option>
+              <optgroup label="Youth"><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Youth XL</option></optgroup>
+              <optgroup label="Adult"><option>Adult S</option><option>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult 2XL</option><option>Adult 3XL</option></optgroup>
+            </select>
+          </label>
+          <label class="qty">Quantity
+            <input type="number" name="Quantity 1" data-part="Quantity" value="1" min="1" max="50" required>
+          </label>
+          <button class="remove" type="button" hidden>Remove</button>
+        </fieldset>
+      </div>
+      <button class="add" id="add-item" type="button" hidden>Add another item</button>
+
+      <fieldset>
+        <legend>Contact and shipping</legend>
+        <label>Full name <input type="text" name="Name" autocomplete="name" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone (optional) <input type="tel" name="Phone" autocomplete="tel"></label>
+        <label>Street address <input type="text" name="Street address" autocomplete="address-line1" required></label>
+        <label>Apartment or unit (optional) <input type="text" name="Apartment or unit" autocomplete="address-line2"></label>
+        <label>City <input type="text" name="City" autocomplete="address-level2" required></label>
+        <label>State <input type="text" name="State" autocomplete="address-level1" required></label>
+        <label>ZIP code <input type="text" name="ZIP code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="Five digits, like 85260" required></label>
+        <label class="full">Notes (optional) <textarea name="Notes" rows="3"></textarea></label>
+      </fieldset>
+
+      <p id="order-total" aria-live="polite">Shipping is $9.99 per order.</p>
+      <button class="button dark" type="submit">Send order request</button>
+      <p id="order-status" role="status" tabindex="-1"></p>
+    </form>
   </section>
 
   <section class="story" id="story" aria-labelledby="story-title">
@@ -145,13 +200,14 @@
   </section>
 </main>
 
-<footer id="order">
+<footer>
   <div>
     <h2>Order yours</h2>
-    <a class="button order" href="#shop">Shop now</a>
+    <a class="button shop-link" href="#shop">Shop now</a>
     <p class="contact">Questions? <a href="mailto:snydermak04@yahoo.com">snydermak04@yahoo.com</a></p>
   </div>
   <span class="crest" role="img" aria-label="h;a crest: human first, athlete second"></span>
 </footer>
+<script src="assets/order.js"></script>
 </body>
 </html>
