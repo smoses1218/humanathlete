@@ -3,7 +3,6 @@
   const items = document.getElementById('order-items');
   const add = document.getElementById('add-item');
   const total = document.getElementById('order-total');
-  const status = document.getElementById('order-status');
   const template = items.firstElementChild.cloneNode(true);
   const SHIPPING = 999; // cents
   const money = cents => '$' + (cents / 100).toFixed(2);
@@ -51,25 +50,14 @@
     if (empty) { itemSelect(empty).value = name; refresh(); } else addRow(name);
   }));
 
-  form.addEventListener('submit', async e => {
+  form.addEventListener('submit', e => {
     e.preventDefault();
-    const button = form.querySelector('[type="submit"]');
-    button.disabled = true;
-    status.className = '';
-    status.textContent = 'Sending your order…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(res.status);
-      form.reset();
-      rows().slice(1).forEach(r => r.remove());
-      refresh();
-      status.textContent = 'Thank you! We have your order request. We’ll email you to confirm it and arrange payment.';
-    } catch {
-      status.className = 'error';
-      status.textContent = 'Your order didn’t send. Please try again, or email snydermak04@yahoo.com.';
-    }
-    button.disabled = false;
-    status.focus();
+    sendForm(form, {
+      sending: 'Sending your order…',
+      sent: 'Thank you! We have your order request. We’ll email you to confirm it and arrange payment.',
+      failed: 'Your order didn’t send. Please try again, or email snydermak04@yahoo.com.',
+      onSent() { rows().slice(1).forEach(r => r.remove()); refresh(); },
+    });
   });
 
   refresh();

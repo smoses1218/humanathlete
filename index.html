@@ -28,6 +28,7 @@
       <a href="#shop">Shop</a>
       <a href="#semicolon">Why the semicolon</a>
       <a href="#story">Our story</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div>
       <h1 class="shout">More than <br>an athlete.</h1>
@@ -143,7 +144,7 @@
 
       <p id="order-total" aria-live="polite">Shipping is $9.99 per order.</p>
       <button class="button dark" type="submit">Send order request</button>
-      <p id="order-status" role="status" tabindex="-1"></p>
+      <p class="status" id="order-status" role="status" tabindex="-1"></p>
     </form>
   </section>
 
@@ -198,6 +199,26 @@
     <p class="shout">Your mental health matters. <br>Your story matters. <br>You matter.</p>
     <p class="help">If you are struggling, you don’t have to wait for it to get worse. In the US, call or text <a href="tel:988">988</a> any time to reach the Suicide &amp; Crisis Lifeline.</p>
   </section>
+
+  <section class="contact-us" id="contact" aria-labelledby="contact-title">
+    <h2 class="shout" id="contact-title">Contact us</h2>
+    <p>Leave your information and we’ll be in touch.</p>
+
+    <form id="contact-form" action="https://formspree.io/f/xyejbwdv" method="POST">
+      <input type="hidden" name="_subject" value="New human;athlete contact">
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fields">
+        <label>Full name <input type="text" name="Name" autocomplete="name" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone number (needed for texts) <input type="tel" name="Phone" autocomplete="tel"></label>
+        <label>Address (optional) <textarea name="Address" rows="1" autocomplete="street-address"></textarea></label>
+        <label class="full">Message (optional) <textarea name="Message" rows="3"></textarea></label>
+        <label class="full check"><input type="checkbox" name="Permission to text" value="Yes"> <span>Yes, human;athlete may text me at the phone number above. Message and data rates may apply. Reply STOP at any time to opt out. You don’t have to agree in order to buy anything.</span></label>
+      </div>
+      <button class="button dark" type="submit">Send</button>
+      <p class="status" role="status" tabindex="-1"></p>
+    </form>
+  </section>
 </main>
 
 <footer>
@@ -208,6 +229,7 @@
   </div>
   <span class="crest" role="img" aria-label="h;a crest: human first, athlete second"></span>
 </footer>
+<script src="assets/forms.js"></script>
 <script src="assets/order.js"></script>
 </body>
 </html>
