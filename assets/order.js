@@ -55,7 +55,7 @@
     sendForm(form, {
       sending: 'Sending your order…',
       sent: 'Thank you! We have your order request. We’ll email you to confirm it and arrange payment.',
-      failed: 'Your order didn’t send. Please try again, or email snydermak04@yahoo.com.',
+      failed: 'Your order didn’t send. Please try again, or email humanathleteshop@gmail.com.',
       onSent() { rows().slice(1).forEach(r => r.remove()); refresh(); },
     });
   });

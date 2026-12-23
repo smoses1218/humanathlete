@@ -34,7 +34,7 @@ async function sendForm(form, { data = new FormData(form), sending, sent, failed
       data,
       sending: 'Sending…',
       sent: 'Thank you! We got your information and will be in touch.',
-      failed: 'That didn’t send. Please try again, or email snydermak04@yahoo.com.',
+      failed: 'That didn’t send. Please try again, or email humanathleteshop@gmail.com.',
       onSent: sync,
     });
   });
